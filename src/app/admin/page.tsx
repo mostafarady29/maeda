@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { getActiveOrders, getStats, listTodayOrders } from "@/lib/data";
-import { STATUS_META, ar, elapsedLabel, formatEGP, formatTime, type OrderStatus } from "@/lib/format";
+import { APP_TIME_ZONE, STATUS_META, ar, elapsedLabel, formatEGP, formatTime, type OrderStatus } from "@/lib/format";
 import { Icon } from "@/components/icons";
 import { StatusBadge } from "@/components/StatusBadge";
 import { DishVisual } from "@/components/DishVisual";
@@ -24,6 +24,7 @@ export default function AdminOverviewPage() {
     day: "numeric",
     month: "long",
     year: "numeric",
+    timeZone: APP_TIME_ZONE,
   }).format(new Date());
 
   const maxRevenue = Math.max(...stats.week.map((w) => w.revenue), 1);

@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import type { OrderWithItems } from "@/lib/data";
-import { ar, formatTime, ticketUrgency, elapsedMinutes, type OrderStatus } from "@/lib/format";
+import { APP_TIME_ZONE, ar, formatTime, ticketUrgency, elapsedMinutes, type OrderStatus } from "@/lib/format";
 import { Icon } from "@/components/icons";
 import { ZaytoonLogo } from "@/components/Logo";
 
@@ -101,7 +101,12 @@ export function KitchenBoard({ initialOrders, initialNow }: { initialOrders: Ord
       const d = new Date();
       setNow(d.getTime());
       setClockText(
-        new Intl.DateTimeFormat("ar-EG", { hour: "numeric", minute: "2-digit", second: "2-digit" }).format(d)
+        new Intl.DateTimeFormat("ar-EG", {
+          hour: "numeric",
+          minute: "2-digit",
+          second: "2-digit",
+          timeZone: APP_TIME_ZONE,
+        }).format(d)
       );
     };
     tick();

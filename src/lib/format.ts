@@ -56,6 +56,12 @@ export const NEXT_ACTION_LABEL: Partial<Record<OrderStatus, string>> = {
   ready: "تم التقديم",
 };
 
+/**
+ * All displayed clock times are pinned to Cairo time so server-rendered HTML
+ * (e.g. on UTC hosts like Render) always matches what the browser renders.
+ */
+export const APP_TIME_ZONE = "Africa/Cairo";
+
 export function ar(n: number) {
   return new Intl.NumberFormat("ar-EG").format(n);
 }
@@ -73,7 +79,11 @@ export function minutesText(n: number) {
 
 export function formatTime(iso: string) {
   try {
-    return new Intl.DateTimeFormat("ar-EG", { hour: "numeric", minute: "2-digit" }).format(new Date(iso));
+    return new Intl.DateTimeFormat("ar-EG", {
+      hour: "numeric",
+      minute: "2-digit",
+      timeZone: APP_TIME_ZONE,
+    }).format(new Date(iso));
   } catch {
     return "";
   }
@@ -85,6 +95,7 @@ export function formatDate(iso: string, opts: { withDay?: boolean } = {}) {
       day: "numeric",
       month: "long",
       ...(opts.withDay ? { weekday: "long" } : {}),
+      timeZone: APP_TIME_ZONE,
     }).format(new Date(iso));
   } catch {
     return "";
